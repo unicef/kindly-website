@@ -433,7 +433,7 @@ function Main() {
           <div className="row align-items-center pt-5 pb-3">
             <div className="col-lg-7 text-center mx-auto">
               <h1 className="">
-                Think <i>Grammerly</i>,<br /> but for cyberbullying
+                Think <i>Grammarly</i>,<br /> but for cyberbullying
               </h1>
               <p className="text-grey">
                 When integrated with existing text-based platforms, Kindly allows users to
