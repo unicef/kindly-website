@@ -73,6 +73,18 @@ function KindlyForm(props) {
     return () => window.removeEventListener("resize", handleResize);
   }, []); // Empty array ensures that effect is only run on mount
 
+  // `value` is NOT the label of the button the user clicked.
+  // It is the final intent tag sent to the sheet: does the text contain
+  // cyberbullying intent ("yes") or not ("no")? It combines what the model
+  // detected with whether the user agrees with it:
+  //
+  //   intent detected      + user clicks YES (agrees)    -> "yes"
+  //   intent detected      + user clicks NO  (disagrees) -> "no"
+  //   intent not detected  + user clicks YES (agrees)    -> "no"
+  //   intent not detected  + user clicks NO  (disagrees) -> "yes"
+  //
+  // So in the "not detected" row the YES button sends "no" on purpose.
+  // See issue #38 and the discussion in PR #39.
   const handleFeedback = (e, value) => {
     e.preventDefault();
     const kindlyStatus = document.getElementById("kindly-status");
@@ -123,7 +135,7 @@ function KindlyForm(props) {
             <img src={IconMsgGood} alt="Good Message" width="80" />
           </td>
           {props.contribute ? (
-            <td className="text-start align-top">No cyberbulling intent detected</td>
+            <td className="text-start align-top">No cyberbullying intent detected</td>
           ) : (
             <td className="text-start align-top">
               Your message looks great!
